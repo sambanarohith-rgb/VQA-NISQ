@@ -11,35 +11,32 @@ Research code for benchmarking variational quantum algorithms (VQE and QAOA) und
 - Simulated noise studies
 - Analysis of convergence, circuit depth, and noise sensitivity
 
-The implementation currently lives in [Github vqa benchmarking/VQA-NISQ-Advanced](Github%20vqa%20benchmarking/VQA-NISQ-Advanced/).
+The implementation lives in [Github vqa benchmarking/VQA-NISQ-Advanced](Github%20vqa%20benchmarking/VQA-NISQ-Advanced/).
 
 ## Quick start
 
-From the project directory:
+Run these commands from the repository root:
 
 ```bash
+cd "Github vqa benchmarking/VQA-NISQ-Advanced"
 python -m pip install -r requirements.txt
-python experiments/run_optimizer_benchmark.py
-python experiments/run_ansatz_benchmark.py
-python experiments/run_noise_benchmark.py
-python experiments/run_qaoa_maxcut.py
+python -m experiments.run_optimizer_benchmark
+python -m experiments.run_ansatz_benchmark
+python -m experiments.run_noise_benchmark
+python -m experiments.run_qaoa_maxcut
 pytest -q
 ```
 
-Qiskit APIs evolve quickly. The current dependency file is not yet a locked environment; record the installed Python and package versions with every result. See the [reproducibility protocol](Github%20vqa%20benchmarking/VQA-NISQ-Advanced/docs/REPRODUCIBILITY.md).
+Use Python 3.10 or newer. Dependencies target the modern Qiskit 1.4+/2.x and
+qiskit-algorithms 0.4 API family. For publication-grade reproducibility, record
+the exact resolved package versions and Python version for every run.
 
 ## Research standards
 
-Do not compare optimizers or ansätze from a single run. Use multiple independent seeds, identical evaluation budgets, explicit stopping criteria, and report distributions (not only the best run). Include an exact diagonalization or known classical baseline where applicable. Separate ideal-statevector results from noisy-shot results.
+Do not compare optimizers or ansätze from a single run. Use multiple independent seeds, identical evaluation budgets where possible, explicit stopping criteria, and report distributions (not only the best run). Include an exact diagonalization or known classical baseline where applicable. Separate ideal-statevector results from noisy-shot results.
 
-## Repository map
-
-- `src/`: algorithm implementations
-- `experiments/`: runnable experiments
-- `analysis/`: plotting and analysis
-- `tests/`: lightweight correctness checks
-- `docs/REPRODUCIBILITY.md`: experimental protocol and reporting checklist
+See [the reproducibility protocol](Github%20vqa%20benchmarking/VQA-NISQ-Advanced/docs/REPRODUCIBILITY.md).
 
 ## Limitations
 
-This repository is a research prototype, not a validated hardware benchmark suite. Simulated noise models are assumptions, not substitutes for calibrated device data.
+This repository is a research prototype, not a validated hardware benchmark suite. Simulated noise models are assumptions, not substitutes for calibrated device data. The current scripts do not claim IBM hardware execution.
