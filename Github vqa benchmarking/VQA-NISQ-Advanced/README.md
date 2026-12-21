@@ -1,43 +1,54 @@
+# Variational Quantum Algorithm Benchmarking for NISQ Devices
 
-# Variational Quantum Algorithm Benchmarking for NISQ Devices (Advanced Research)
+Research prototype for VQE and QAOA experiments using Qiskit statevector
+primitives and Aer noise simulation.
 
-This repository benchmarks **Variational Quantum Algorithms (VQE and QAOA)** on
-simulated NISQ hardware.
+## Implemented experiments
 
-## Research Features
+- **VQE:** COBYLA, SPSA, and L-BFGS-B with seeded initial points, evaluation
+  counts, ansatz metadata, and an exact ground-energy reference.
+- **Optimizer comparison:** 10 seeded trials per optimizer using a shared
+  initial point within each seed. Raw rows are written to
+  `results/optimizer_benchmark.csv`.
+- **Ansatz comparison:** 10 seeded trials for each of 1–4 TwoLocal repetitions.
+  Raw rows are written to `results/ansatz_benchmark.csv`.
+- **Noise demonstration:** ideal versus depolarizing-noise Bell-state counts,
+  with separate one- and two-qubit channels.
+- **QAOA MaxCut:** graph-derived cost operator and exact enumeration baseline
+  for small graphs.
 
-- VQE and QAOA implementations
-- Optimizer benchmarking (COBYLA, SPSA, L-BFGS-B)
-- Ansatz comparison
-- Convergence tracking
-- Noise model simulations
-- Hardware backend simulation (Fake IBM backends)
+## Setup
 
-## Project Structure
+Use Python 3.10 or newer in a clean virtual environment:
 
-src/
-    vqe.py
-    qaoa.py
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-experiments/
-    run_optimizer_benchmark.py
-    run_ansatz_benchmark.py
-    run_noise_benchmark.py
-    run_qaoa_maxcut.py
+Run commands from this directory:
 
-analysis/
-    convergence_plot.py
-    ansatz_analysis.py
+```bash
+python -m experiments.run_optimizer_benchmark
+python -m experiments.run_ansatz_benchmark
+python -m experiments.run_noise_benchmark
+python -m experiments.run_qaoa_maxcut
+pytest -q
+```
 
-notebooks/
-    research_analysis.ipynb
+## Interpretation cautions
 
-results/
-plots/
-docs/
+- The optimizer scripts use the same seeded initial point for all optimizers
+  within a seed, but equal `maxiter` does **not** imply equal objective
+  evaluation budgets. Compare and report `objective_evaluations`.
+- Statevector VQE is an ideal, noiseless reference experiment. It is not a
+  shot-based hardware benchmark.
+- The Bell circuit is a small noise-model sanity check, not a calibrated
+  device model.
+- Exact MaxCut enumeration is exponential and intended only for small graphs.
+- Results are preliminary. Report distributions across trials, not only the
+  best run, and record exact environment versions with every result.
 
-## Example
-
-Run optimizer comparison:
-
-python experiments/run_optimizer_benchmark.py
+See [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for the experimental protocol.
