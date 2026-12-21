@@ -1,8 +1,11 @@
-qiskit
-qiskit-aer
-numpy
-matplotlib
-pandas
-scipy
-pytest
-jupyter
+# Tested API family: Qiskit 1.4+/2.x with qiskit-algorithms 0.4.x.
+# For archival results, also record the exact resolved versions and Python version.
+qiskit>=1.4,<3
+qiskit-algorithms>=0.4,<0.5
+qiskit-aer>=0.16,<1
+numpy>=1.24,<3
+matplotlib>=3.7
+pandas>=2.0
+scipy>=1.10
+pytest>=7.4
+jupyter>=1.0
