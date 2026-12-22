@@ -1,9 +1,6 @@
-
+"""Compare optimizers on a fixed VQE instance."""
 from src.vqe import run_vqe
 
-optimizers = ["COBYLA","SPSA","LBFGS"]
-
 if __name__ == "__main__":
-    for opt in optimizers:
-        energy = run_vqe(opt)
-        print(opt, energy)
+    for name in ("COBYLA", "SPSA", "L-BFGS-B"):
+        print(f"{name}: {run_vqe(name):.8f}")
