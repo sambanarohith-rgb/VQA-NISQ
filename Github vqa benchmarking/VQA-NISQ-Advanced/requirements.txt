@@ -1,6 +1,6 @@
-qiskit
-qiskit-aer
-numpy
+qiskit==0.45.1
+qiskit-aer==0.13.3
+numpy<2
 matplotlib
 pandas
 scipy
